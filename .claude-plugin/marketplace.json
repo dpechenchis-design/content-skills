@@ -1,0 +1,14 @@
+{
+  "name": "content-skills",
+  "owner": {
+    "name": "dpechenchis-design"
+  },
+  "description": "Personal short-form content creation skills (v2.1) — install once per device, kept in sync via git.",
+  "plugins": [
+    {
+      "name": "content-skills",
+      "source": "./",
+      "description": "Viral research -> hooks -> questions -> scripts -> captions, plus a full pipeline orchestrator. Calibrates to client DNA or niche profiles."
+    }
+  ]
+}

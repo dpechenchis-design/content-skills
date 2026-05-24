@@ -89,12 +89,42 @@ If you don't have these yet, the skills will still run but show a warning at the
 
 ---
 
-## How to deploy
+## How to install (use on every device)
 
-See `CHANGELOG.md → "Migration checklist (v2.1 deployment)"` for the step-by-step. Short version:
+This repo is packaged as a **Claude Code plugin marketplace** (`.claude-plugin/`), so
+you install it once per device with two commands and keep every device in sync from git.
+All six skills ship in a single plugin named `content-skills`.
 
-1. Drop this entire folder into your skills directory (or upload the contents to your GitHub repo).
-2. Make sure `references/` files (above) are still in place.
-3. Build niche profiles for your top niches using `niches/_TEMPLATE.md`.
-4. Optionally build client DNA files using `clients/_TEMPLATE.md`.
-5. Test: `run content-pipeline for topic [niche]` — should show `Voice: niche profile — [niche]` in final report.
+On each device, inside Claude Code:
+
+```
+/plugin marketplace add dpechenchis-design/content-skills
+/plugin install content-skills@content-skills
+```
+
+> While these changes live on a feature branch (not `main`), pin the branch when adding:
+> `/plugin marketplace add dpechenchis-design/content-skills@claude/fervent-maxwell-XswRg`
+> Once merged to `main`, the plain `owner/repo` form above works.
+
+After installing, the skills are invocable as `content-skills:hook-generator`,
+`content-skills:content-pipeline`, etc. (Claude also triggers them automatically from
+the natural-language phrases listed in each `SKILL.md`).
+
+**To pull updates** after you push changes to this repo, run on each device:
+
+```
+/plugin marketplace update content-skills
+```
+
+Because the plugin sets no pinned `version`, every new commit is treated as a new
+version, so `update` always fetches your latest edits.
+
+The plugin bundles `clients/`, `niches/`, and the per-skill `references/` files, so
+voice calibration works out of the box. Build your own profiles with
+`niches/_TEMPLATE.md` and `clients/_TEMPLATE.md`.
+
+### Alternative: manual install (single device)
+
+Drop this folder into `~/.claude/skills/` directly. See
+`CHANGELOG.md → "Migration checklist (v2.1 deployment)"` for the step-by-step. This
+does **not** sync across devices — prefer the marketplace method above.
