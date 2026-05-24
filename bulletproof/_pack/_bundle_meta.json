@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "version": "1.3.0-beta",
+    "name": "Bulletproof Skill Pack",
+    "description": "Pre-trained skill set for online coaches scaling to $100K/month",
+    "skill_count": 34,
+    "file_count": 300,
+    "updated_at": "2026-04-11T19:30:31.352244+00:00"
+  },
+  "version": "1.5.0",
+  "note": "Extracted from skillpack.json. skill_pack_updater EXCLUDED (remote auto-pull cron). Auto-updater NOT installed."
+}

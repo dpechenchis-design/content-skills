@@ -9,6 +9,11 @@
       "name": "content-skills",
       "source": "./",
       "description": "Viral research -> hooks -> questions -> scripts -> captions, plus a full pipeline orchestrator. Calibrates to client DNA or niche profiles."
+    },
+    {
+      "name": "bulletproof",
+      "source": "./bulletproof",
+      "description": "Bulletproof Skill Pack (33 coaching/marketing skills) + standalone Propaganda Machine. Some skills assume an external agent platform; remote auto-updater excluded."
     }
   ]
 }

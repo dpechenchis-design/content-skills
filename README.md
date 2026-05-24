@@ -102,6 +102,21 @@ On each device, inside Claude Code:
 /plugin install content-skills@content-skills
 ```
 
+This marketplace ships **two plugins**. The second, `bulletproof`, is the imported
+Bulletproof Skill Pack (33 coaching/marketing skills) plus the standalone Propaganda
+Machine. Install it too if you want those:
+
+```
+/plugin install bulletproof@content-skills
+```
+
+> Note on `bulletproof`: several of its skills were built for an external agent
+> platform (Circle, ClickUp, ActiveCampaign, Slack) and are reference-only in Claude
+> Code. The original bundle's daily remote auto-updater (`skill_pack_updater`) was
+> **deliberately left out** — it would let an outside endpoint overwrite your skills
+> daily without review. Use `/plugin marketplace update content-skills` to pull
+> vetted updates from this repo instead.
+
 > While these changes live on a feature branch (not `main`), pin the branch when adding:
 > `/plugin marketplace add dpechenchis-design/content-skills@claude/fervent-maxwell-XswRg`
 > Once merged to `main`, the plain `owner/repo` form above works.
