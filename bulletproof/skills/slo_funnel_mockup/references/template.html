@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --navy: #0B1222;
+    --navy-light: #111B2E;
+    --navy-mid: #162035;
+    --blue: #3B82F6;
+    --blue-bright: #60A5FA;
+    --blue-glow: #2563EB;
+    --gold: #F59E0B;
+    --gold-light: #FBBF24;
+    --green: #10B981;
+    --red: #EF4444;
+    --white: #FFFFFF;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+}
+
+@page { size: letter; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    color: var(--white);
+    background: var(--navy);
+    font-size: 10pt;
+    line-height: 1.5;
+}
+
+.page {
+    width: 8.5in;
+    min-height: 11in;
+    padding: 0.6in 0.65in;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+}
+.page:last-child { page-break-after: avoid; }
+
+.page::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* Cover */
+.cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 11in;
+    padding: 1in 0.8in;
+    background: linear-gradient(160deg, #0B1222 0%, #111B2E 40%, #0D1526 100%);
+}
+.cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-bright), var(--blue));
+}
+
+.cover-badge {
+    display: inline-block;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--blue-bright);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.cover h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 32pt;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+.cover h1 .accent { color: var(--blue); display: block; }
+
+.cover .subtitle {
+    font-size: 13pt;
+    color: var(--gray-400);
+    max-width: 5.5in;
+    margin: 0 auto 35px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.cover-divider {
+    width: 60px; height: 3px;
+    background: var(--blue);
+    margin: 25px auto;
+    border-radius: 3px;
+}
+
+.prepared-for {
+    margin-top: 40px;
+    padding: 20px 30px;
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 12px;
+}
+.prepared-for .label {
+    font-size: 8pt; color: var(--gray-500);
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px;
+}
+.prepared-for .name { font-size: 16pt; font-weight: 700; }
+.prepared-for .from { font-size: 9pt; color: var(--gray-400); margin-top: 4px; }
+
+.cover-meta {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 40px; justify-content: center;
+}
+.cover-meta-item { text-align: center; }
+.cover-meta-item .label { font-size: 8pt; color: var(--gray-500); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.cover-meta-item .value { font-size: 11pt; font-weight: 700; color: var(--blue-bright); }
+
+/* Section headers */
+.section-header { margin-bottom: 18px; }
+.section-number {
+    display: inline-block; background: var(--blue); color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 9pt; font-weight: 700;
+    padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; letter-spacing: 0.5px;
+}
+.section-title {
+    font-family: 'DM Sans', sans-serif; font-size: 22pt; font-weight: 800;
+    line-height: 1.15; margin-bottom: 6px;
+}
+.section-title .blue { color: var(--blue); }
+.section-subtitle { font-size: 10pt; color: var(--gray-400); font-weight: 400; }
+
+/* Cards */
+.card {
+    background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 18px 20px; margin-bottom: 12px; break-inside: avoid;
+}
+.card-highlight { border-left: 3px solid var(--blue); }
+.card-gold { border-left: 3px solid var(--gold); }
+.card-green { border-left: 3px solid var(--green); }
+.card h3 { font-family: 'DM Sans', sans-serif; font-size: 12pt; font-weight: 700; margin-bottom: 6px; }
+.card h4 { font-size: 10pt; font-weight: 700; margin-bottom: 4px; color: var(--blue-bright); }
+.card p { font-size: 9.5pt; color: var(--gray-300); line-height: 1.55; }
+.card ul { margin: 6px 0 0 16px; font-size: 9.5pt; color: var(--gray-300); line-height: 1.65; }
+
+/* Funnel steps */
+.funnel-step {
+    background: var(--navy-light); border: 1px solid rgba(59,130,246,0.15);
+    border-radius: 12px; padding: 18px; margin-bottom: 12px; break-inside: avoid;
+}
+.funnel-step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.step-icon {
+    background: var(--blue); color: white; width: 32px; height: 32px;
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans'; font-size: 14pt; font-weight: 800; flex-shrink: 0;
+}
+.step-label { font-size: 8pt; text-transform: uppercase; letter-spacing: 1.5px; color: var(--blue-bright); font-weight: 600; }
+.step-name { font-family: 'DM Sans'; font-size: 13pt; font-weight: 800; }
+.step-price { font-family: 'DM Sans'; font-size: 20pt; font-weight: 800; color: var(--blue); margin-top: 4px; }
+.step-desc { font-size: 9.5pt; color: var(--gray-300); line-height: 1.55; margin-top: 6px; }
+.arrow-down { text-align: center; font-size: 16pt; color: var(--blue); margin: -4px 0; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9pt; }
+th {
+    background: rgba(59,130,246,0.15); color: var(--blue-bright); font-weight: 700;
+    padding: 8px 12px; text-align: left; font-size: 8pt; text-transform: uppercase;
+    letter-spacing: 0.5px; border-bottom: 1px solid rgba(59,130,246,0.2);
+}
+td { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--gray-300); vertical-align: top; }
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+/* Revenue box */
+.revenue-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(59,130,246,0.05));
+    border: 1px solid rgba(59,130,246,0.25); border-radius: 12px;
+    padding: 20px; margin: 14px 0; text-align: center; break-inside: avoid;
+}
+.revenue-box .big-number { font-family: 'DM Sans'; font-size: 28pt; font-weight: 800; color: var(--blue-bright); }
+.revenue-box .context { font-size: 9pt; color: var(--gray-400); margin-top: 4px; }
+
+/* Tags */
+.tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 8pt; font-weight: 600; margin-right: 4px; }
+.tag-blue { background: rgba(59,130,246,0.15); color: var(--blue-bright); }
+.tag-gold { background: rgba(245,158,11,0.15); color: var(--gold-light); }
+.tag-green { background: rgba(16,185,129,0.15); color: var(--green); }
+
+/* Copy blocks */
+.copy-block {
+    background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 18px 20px; margin: 10px 0;
+    font-size: 9.5pt; line-height: 1.7; color: var(--gray-200); break-inside: avoid;
+}
+.copy-block .headline {
+    font-family: 'DM Sans'; font-size: 14pt; font-weight: 800;
+    color: var(--white); margin-bottom: 8px; line-height: 1.25;
+}
+.copy-block .subhead { font-size: 10pt; font-weight: 600; color: var(--blue-bright); margin-bottom: 6px; }
+.copy-block .cta-button {
+    display: inline-block; background: var(--blue); color: var(--white);
+    font-weight: 700; padding: 8px 24px; border-radius: 6px;
+    margin-top: 8px; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* Two column */
+.two-col { display: flex; gap: 14px; }
+.two-col > div { flex: 1; min-width: 0; }
+
+/* Check list */
+.check-list { list-style: none; margin: 6px 0; padding: 0; }
+.check-list li { padding: 3px 0 3px 22px; position: relative; font-size: 9.5pt; color: var(--gray-300); line-height: 1.55; }
+.check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+/* Ad mockup */
+.ad-mockup {
+    background: var(--navy-light); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 16px; margin: 10px 0; break-inside: avoid;
+}
+.ad-mockup-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ad-avatar {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10pt; font-weight: 700; flex-shrink: 0;
+}
+.ad-name { font-weight: 700; font-size: 9pt; }
+.ad-sponsored { font-size: 8pt; color: var(--gray-500); }
+.ad-copy { font-size: 9pt; color: var(--gray-200); line-height: 1.65; margin-bottom: 10px; }
+.ad-image-placeholder {
+    background: linear-gradient(135deg, #162035, #1a2540);
+    border: 1px dashed rgba(59,130,246,0.3); border-radius: 8px;
+    padding: 25px 16px; text-align: center; margin-bottom: 8px;
+}
+.ad-image-placeholder .hook-text { font-family: 'DM Sans'; font-size: 13pt; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+.ad-image-placeholder .sub-text { font-size: 9pt; color: var(--blue-bright); font-weight: 600; }
+.ad-cta-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 6px;
+}
+.ad-cta-bar .url { font-size: 8pt; color: var(--gray-500); }
+.ad-cta-bar .cta { background: var(--blue); color: white; font-size: 8pt; font-weight: 700; padding: 4px 12px; border-radius: 4px; text-transform: uppercase; }
+
+/* Guarantee */
+.guarantee-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(16,185,129,0.04));
+    border: 1px solid rgba(16,185,129,0.25); border-radius: 12px;
+    padding: 18px 20px; margin: 12px 0; break-inside: avoid;
+}
+.guarantee-box h4 { color: var(--green); font-family: 'DM Sans'; font-size: 11pt; font-weight: 700; margin-bottom: 6px; }
+
+/* Footer */
+.page-footer {
+    position: absolute; bottom: 24px; left: 0.65in; right: 0.65in;
+    display: flex; justify-content: space-between;
+    font-size: 7.5pt; color: var(--gray-500);
+    border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px;
+}
+
+.strikethrough { text-decoration: line-through; color: var(--gray-500); }
+.small-note { font-size: 8pt; color: var(--gray-500); font-style: italic; }
+
+h2, h3, h4 { break-after: avoid; }
+.card, .funnel-step, .ad-mockup { break-inside: avoid; }
+p { orphans: 3; widows: 3; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page cover">
+    <div class="cover-badge">CONFIDENTIAL STRATEGY DOCUMENT</div>
+    <h1>Self-Liquidating Offer<br><span class="accent">Book Funnel Blueprint</span></h1>
+    <div class="cover-divider"></div>
+    <p class="subtitle">A complete SLO funnel mockup — offer structure, pricing, copy, landing pages, order bump, upsell, call booking, and ad creatives — designed to turn cold traffic into high-ticket DFY clients.</p>
+    <div class="prepared-for">
+        <div class="label">Prepared Exclusively For</div>
+        <div class="name">a coaching client</div>
+        <div class="from">From the founder — Bulletproof Boardroom • April 2026</div>
+    </div>
+    <div class="cover-meta">
+        <div class="cover-meta-item">
+            <div class="label">Brand</div>
+            <div class="value">The 7 Figure Book Method™</div>
+        </div>
+        <div class="cover-meta-item">
+            <div class="label">Funnel Type</div>
+            <div class="value">SLO → DFY Ascension</div>
+        </div>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 1</span></div>
+</div>
+
+<!-- PAGE 2: CONTEXT -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">CONTEXT</div>
+        <div class="section-title">Where Brian Is <span class="blue">Right Now</span></div>
+        <div class="section-subtitle">Intelligence pulled from Circle history, YouTube, website, and coaching calls</div>
+    </div>
+    <div class="two-col">
+        <div>
+            <div class="card card-highlight">
+                <h4>Current Business</h4>
+                <ul class="check-list">
+                    <li><strong>Offer:</strong> The 7 Figure Book Method™ — DFY book + funnel service</li>
+                    <li><strong>Price:</strong> ~$25K per client</li>
+                    <li><strong>Target:</strong> 20 clients/year (~$500K/yr)</li>
+                    <li><strong>Avatar:</strong> 7-figure coaches, consultants, agency owners & SaaS founders</li>
+                    <li><strong>Record Month:</strong> $47K (Dec 2025)</li>
+                </ul>
+            </div>
+            <div class="card card-gold">
+                <h4>Notable Clients</h4>
+                <ul class="check-list">
+                    <li><strong>Joe McCall</strong> — $20M+ coaching, Two Comma Club X, $100K/mo from his book</li>
+                    <li><strong>Dr. Livingood</strong> — 4x Amazon Bestseller, Livingood Daily founder</li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <div class="card card-green">
+                <h4>Current Channels</h4>
+                <ul class="check-list">
+                    <li><strong>YouTube:</strong> 5.14K subs, 436 videos</li>
+                    <li><strong>Podcast:</strong> "How to Start a Coaching Business" — 59 eps</li>
+                    <li><strong>Instagram:</strong> @brian.ellwood</li>
+                    <li><strong>VSL:</strong> getclientswithabook.com/authoros (13:45 Wistia)</li>
+                    <li><strong>Current CTA:</strong> DM "BOOK" on Instagram</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Boardroom Journey (Since Nov 2025)</h4>
+                <p>Offer Optimizer → Core Conversion Content → Systemized process → TEDi Review → <strong style="color: var(--gold);">$47K record month</strong> → VSL build → MOF list building → YouTube strategy → Now exploring SLO</p>
+            </div>
+        </div>
+    </div>
+    <div class="card" style="margin-top: 6px; background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(59,130,246,0.03)); border: 1px solid rgba(59,130,246,0.15);">
+        <h3>🎯 Why an SLO Makes Sense Right Now</h3>
+        <p style="margin-top: 6px;">Brian's current funnel runs cold traffic → VSL → DM on Instagram → sales call → $25K close. That works, but it's <strong style="color: var(--white);">expensive per acquisition</strong>. An SLO front-end lets him:</p>
+        <div class="two-col" style="margin-top: 8px;">
+            <div>
+                <ul class="check-list">
+                    <li><strong>Self-liquidate ad spend</strong> — buyers at the front end pay for the traffic</li>
+                    <li><strong>Build a buyer list</strong> — people who've paid are 10x more likely to buy again</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="check-list">
+                    <li><strong>Warm up prospects</strong> — they consume his content before the pitch</li>
+                    <li><strong>Ascend into $25K DFY</strong> — the funnel creates the desire for done-for-you</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 2</span></div>
+</div>
+
+<!-- PAGE 3: FUNNEL ARCHITECTURE -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 01</div>
+        <div class="section-title">The Complete <span class="blue">Funnel Architecture</span></div>
+        <div class="section-subtitle">How every piece connects — from cold ad click to $25K DFY client</div>
+    </div>
+    <div class="funnel-step">
+        <div class="funnel-step-header">
+            <div class="step-icon">1</div>
+            <div>
+                <div class="step-label">FRONT-END OFFER • LANDING PAGE</div>
+                <div class="step-name">The Book Funnel Blueprint</div>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="flex: 1;"><div class="step-desc">A digital guide teaching coaches exactly why a book is the fastest path to high-ticket clients — and the framework to build a book-to-client funnel. Gives the "what" and "why," creates massive desire for "done-for-you."</div></div>
+            <div style="text-align: right; padding-left: 20px;"><div class="step-price">$37</div><span class="tag tag-blue">Digital Guide</span></div>
+        </div>
+    </div>
+    <div class="arrow-down">⬇</div>
+    <div class="funnel-step">
+        <div class="funnel-step-header">
+            <div class="step-icon">2</div>
+            <div>
+                <div class="step-label">ORDER BUMP • CHECKOUT ADD-ON</div>
+                <div class="step-name">The AI Author Toolkit</div>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="flex: 1;"><div class="step-desc">Brian's exact Claude AI prompts, chapter templates, voice training system, and outline frameworks. The "speed hack" that turns a 6-month writing project into a 30-day sprint.</div></div>
+            <div style="text-align: right; padding-left: 20px;"><div class="step-price">$47</div><span class="tag tag-gold">Add-On</span></div>
+        </div>
+    </div>
+    <div class="arrow-down">⬇</div>
+    <div class="funnel-step">
+        <div class="funnel-step-header">
+            <div class="step-icon">3</div>
+            <div>
+                <div class="step-label">OTO 1 • ONE-TIME OFFER</div>
+                <div class="step-name">The 7 Figure Book Funnel Masterclass</div>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="flex: 1;"><div class="step-desc">A 3-hour recorded workshop: write, publish, and build the entire book-to-client funnel. Includes GoHighLevel funnel template (cloned), email sequences, and the Instagram Book Ads blueprint.</div></div>
+            <div style="text-align: right; padding-left: 20px;"><div class="step-price">$197</div><span class="tag tag-green">Workshop</span></div>
+        </div>
+    </div>
+    <div class="arrow-down">⬇</div>
+    <div class="funnel-step" style="border-color: rgba(245,158,11,0.3);">
+        <div class="funnel-step-header">
+            <div class="step-icon" style="background: var(--gold);">4</div>
+            <div>
+                <div class="step-label" style="color: var(--gold);">CALL BOOKING PAGE • BACKEND</div>
+                <div class="step-name">Apply for The 7 Figure Book Method™ DFY</div>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="flex: 1;"><div class="step-desc">For coaches who want the entire thing done for them — book written, funnel built, ads launched. This is where the real money lives. Every SLO buyer is a warm lead for this page.</div></div>
+            <div style="text-align: right; padding-left: 20px;"><div class="step-price" style="color: var(--gold);">$25K+</div><span class="tag tag-gold">DFY Program</span></div>
+        </div>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 3</span></div>
+</div>
+
+<!-- PAGE 4: REVENUE MATH -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 02</div>
+        <div class="section-title">The <span class="blue">Revenue Math</span></div>
+        <div class="section-subtitle">How this funnel self-liquidates and feeds the $25K backend</div>
+    </div>
+    <table>
+        <thead><tr><th>Funnel Step</th><th>Price</th><th>Est. Take Rate</th><th>Rev / 100 Buyers</th></tr></thead>
+        <tbody>
+            <tr><td><strong style="color: var(--white);">Book Funnel Blueprint</strong></td><td>$37</td><td>100%</td><td style="color: var(--blue-bright); font-weight: 700;">$3,700</td></tr>
+            <tr><td><strong style="color: var(--white);">AI Author Toolkit (Bump)</strong></td><td>$47</td><td>~35%</td><td style="color: var(--blue-bright); font-weight: 700;">$1,645</td></tr>
+            <tr><td><strong style="color: var(--white);">Book Funnel Masterclass (OTO)</strong></td><td>$197</td><td>~12%</td><td style="color: var(--blue-bright); font-weight: 700;">$2,364</td></tr>
+            <tr style="background: rgba(59,130,246,0.08);"><td><strong style="color: var(--white);">TOTAL FRONT-END</strong></td><td></td><td></td><td style="color: var(--white); font-weight: 800; font-size: 11pt;">$7,709</td></tr>
+        </tbody>
+    </table>
+    <div class="two-col" style="margin-top: 12px;">
+        <div><div class="revenue-box"><div style="font-size: 9pt; color: var(--gray-400); margin-bottom: 4px;">Average Cart Value</div><div class="big-number">$77.09</div><div class="context">per front-end buyer</div></div></div>
+        <div><div class="revenue-box"><div style="font-size: 9pt; color: var(--gray-400); margin-bottom: 4px;">Breakeven CPA</div><div class="big-number">$77.09</div><div class="context">can spend up to this per buyer</div></div></div>
+    </div>
+    <div class="card card-gold" style="margin-top: 10px;">
+        <h3>💰 The Real Money: Backend Ascension</h3>
+        <p style="margin-top: 6px;">If just <strong style="color: var(--gold);">2 out of every 100 front-end buyers</strong> become DFY clients at $25K, that's <strong style="color: var(--gold);">$50,000 in backend revenue</strong> per 100 SLO buyers. The front-end self-liquidates the ads. The backend is pure profit.</p>
+        <table style="margin-top: 10px;">
+            <thead><tr><th>Monthly Scenario</th><th>SLO Buyers</th><th>Front-End Rev</th><th>DFY Clients (2%)</th><th>Backend Rev</th><th>TOTAL</th></tr></thead>
+            <tbody>
+                <tr><td>Conservative</td><td>50/mo</td><td>$3,855</td><td>1</td><td>$25,000</td><td style="color: var(--gold); font-weight: 700;">$28,855</td></tr>
+                <tr><td>Moderate</td><td>100/mo</td><td>$7,709</td><td>2</td><td>$50,000</td><td style="color: var(--gold); font-weight: 700;">$57,709</td></tr>
+                <tr><td>Aggressive</td><td>200/mo</td><td>$15,418</td><td>4</td><td>$100,000</td><td style="color: var(--gold); font-weight: 700;">$115,418</td></tr>
+            </tbody>
+        </table>
+        <p class="small-note" style="margin-top: 6px;">Note: Assumes ~3% landing page CVR and ~$20-30 CPM on Meta. Brian's 436 YouTube videos + podcast provide free organic traffic on top.</p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 4</span></div>
+</div>
+
+<!-- PAGE 5: FRONT-END OFFER -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 03</div>
+        <div class="section-title">Front-End: <span class="blue">The Book Funnel Blueprint</span></div>
+        <div class="section-subtitle">Complete offer breakdown — what's inside, positioning, and guarantee</div>
+    </div>
+    <div class="card card-highlight">
+        <h3>Offer Snapshot</h3>
+        <table>
+            <tr><td style="width: 130px; color: var(--blue-bright); font-weight: 600;">Product Name</td><td><strong style="color: var(--white);">The Book Funnel Blueprint: How 7-Figure Coaches Turn a Simple Book Into $50–100K/Mo in High-Ticket Clients</strong></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 600;">Format</td><td>Digital guide (PDF + video walkthrough)</td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 600;">Price</td><td><strong style="color: var(--white);">$37</strong></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 600;">Avatar</td><td>Coaches, consultants, agency owners doing $10K–$100K+/mo who want a scalable client acquisition system</td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 600;">Core Promise</td><td>The exact book-to-client framework that's generated $100K+ months for 7-figure coaches</td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 600;">Guarantee</td><td>30-Day No-Questions-Asked Money Back Guarantee</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h3>What's Inside The Blueprint</h3>
+        <div class="two-col" style="margin-top: 8px;">
+            <div>
+                <h4 style="font-size: 9pt; margin-bottom: 4px;">PART 1: THE BOOK FUNNEL FRAMEWORK</h4>
+                <ul class="check-list">
+                    <li>Why a book is the most powerful trust-building asset in coaching (with data)</li>
+                    <li>The "Authority Shortcut" — how a book positions you above every competitor overnight</li>
+                    <li>The 3 types of books that generate clients (and which one fits your niche)</li>
+                    <li>Brian's "Book Funnel Map" — the exact flow from ad → book → application → close</li>
+                </ul>
+                <h4 style="font-size: 9pt; margin-bottom: 4px; margin-top: 10px;">PART 2: YOUR BOOK BLUEPRINT</h4>
+                <ul class="check-list">
+                    <li>The "One Reader" positioning exercise — nail your niche in 15 minutes</li>
+                    <li>The 7 Figure Outline Template — the chapter structure that converts readers into clients</li>
+                    <li>How to write a client-generating book in 30 days (even if you hate writing)</li>
+                    <li>The "Invisible Pitch" — how to sell without selling inside your book</li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-size: 9pt; margin-bottom: 4px;">PART 3: THE FUNNEL</h4>
+                <ul class="check-list">
+                    <li>The exact landing page structure that converts cold traffic at 3-5%</li>
+                    <li>Order flow: book purchase → bump → OTO → call booking</li>
+                    <li>The 5-email "Reader to Buyer" nurture sequence framework</li>
+                    <li>How to get your book ranked on Amazon (and why it matters for credibility)</li>
+                </ul>
+                <h4 style="font-size: 9pt; margin-bottom: 4px; margin-top: 10px;">PART 4: CASE STUDIES</h4>
+                <ul class="check-list">
+                    <li>Joe McCall: $100K/mo from one book (real estate coaching)</li>
+                    <li>Dr. Livingood: 4x Amazon Bestseller → 7-figure coaching brand</li>
+                    <li>The "Book Funnel Revenue Breakdown" — real numbers from real campaigns</li>
+                    <li>3 common mistakes that kill book funnels (and how to avoid them)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="guarantee-box">
+        <h4>🛡️ The "Read It Or Return It" 30-Day Guarantee</h4>
+        <p style="color: var(--gray-300); font-size: 9.5pt;">Read the entire Book Funnel Blueprint. Go through every chapter, every case study, every framework. If you don't walk away with a clear, actionable plan to use a book to get high-ticket clients... just email client@example.com within 30 days and I'll refund every penny. No hoops. No questions. You keep the Blueprint either way.</p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 5</span></div>
+</div>
+
+<!-- PAGE 6: SALES PAGE COPY -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 04</div>
+        <div class="section-title">Sales Page <span class="blue">Structure & Copy</span></div>
+        <div class="section-subtitle">Modeled after proven SLO structure — adapted for Brian's dark navy brand</div>
+    </div>
+    <p style="font-size: 9pt; color: var(--gray-400); margin-bottom: 14px;"><em>Design notes: Dark navy (#0B1222) bg, blue (#3B82F6) accents, white text. Match getclientswithabook.com/authoros style.</em></p>
+    <div class="copy-block">
+        <div class="subhead">HERO — ABOVE THE FOLD</div>
+        <p style="color: var(--blue-bright); font-weight: 600; font-size: 9pt;">For Coaches, Consultants & Agency Owners ONLY</p>
+        <div class="headline">The Book Funnel Blueprint:<br>How 7-Figure Coaches Are Adding<br>$50–100K/Mo With One Simple Book</div>
+        <p style="margin-top: 6px;">The exact framework behind $100K+ months for coaches like Joe McCall, Dr. Livingood, and dozens more... without launching a podcast, going viral on social media, or spending 6 months creating a course nobody buys.</p>
+        <div class="cta-button">GET INSTANT ACCESS — $37</div>
+        <p style="font-size: 8pt; color: var(--gray-500); margin-top: 6px;">🔒 Secure checkout. Instant delivery. 30-day money-back guarantee.</p>
+    </div>
+    <div class="copy-block">
+        <div class="subhead">THE PROBLEM</div>
+        <div class="headline">You're Great at What You Do.<br>But Nobody Knows It Yet.</div>
+        <p>You've got the skills. You've got the results. You've helped clients get real outcomes.<br><br>But every month, you're back on the hamster wheel... posting content that gets 12 likes... running ads that burn cash... DMing strangers who ghost you.<br><br>Meanwhile, coaches who aren't half as good as you are booked solid. They've got waitlists. They're charging $10K, $25K, $50K... and people are lining up.<br><br>The difference? <strong style="color: var(--white);">They have a book.</strong><br><br>Not because a book is magic. But because a book does something no Instagram post, YouTube video, or webinar can do. It makes strangers trust you before they ever talk to you.</p>
+    </div>
+    <div class="copy-block">
+        <div class="subhead">THE BRIDGE</div>
+        <div class="headline">What If Getting Clients Was as Simple as Handing Someone a Book?</div>
+        <p>Every coach I've worked with — from real estate investors generating $20M+ to doctors building 7-figure wellness brands — has one thing in common:<br><br><strong style="color: var(--white);">They use a book as their #1 client acquisition tool.</strong><br><br>Not as a "nice to have." Not as a vanity project. As the front door to their entire business. A simple book... connected to a simple funnel... running simple ads. That's it. And I've spent the last 5 years perfecting the exact framework that makes it work.</p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 6</span></div>
+</div>
+
+<!-- PAGE 7: SALES PAGE CONTINUED -->
+<div class="page">
+    <div class="copy-block">
+        <div class="subhead">CREDIBILITY + PROOF</div>
+        <div class="headline">Hi, I'm a coaching client.</div>
+        <p>I got my start flipping hundreds of houses and built a real estate coaching business from scratch. Then I fell in love with the coaching industry and started helping coaches build businesses of their own.<br><br>Over the past 5 years, I've helped 7-figure coaches write books that don't just sit on Amazon collecting dust... they generate high-ticket clients on autopilot.<br><br>My clients include...</p>
+        <ul class="check-list" style="margin-top: 8px;">
+            <li><strong style="color: var(--white);">Joe McCall</strong> — Top real estate investing coach. $20M+ generated. Two Comma Club X. His book generates $100K/mo.</li>
+            <li><strong style="color: var(--white);">Dr. Blake Livingood</strong> — 4x Amazon Bestseller. Built a 7-figure coaching brand from a book.</li>
+            <li><strong style="color: var(--white);">436 YouTube videos</strong> and a podcast with 59 episodes... all teaching coaches how to do exactly this.</li>
+        </ul>
+        <p style="margin-top: 8px;">I don't teach theory. I do this every single day. And I put everything I know into one Blueprint.</p>
+    </div>
+    <div class="copy-block">
+        <div class="subhead">"THIS IS FOR YOU IF..."</div>
+        <div class="headline">The Book Funnel Blueprint Is For You If...</div>
+        <div class="two-col" style="margin-top: 8px;">
+            <div>
+                <ul class="check-list">
+                    <li>You're a coach, consultant, or agency owner doing $10K+/mo</li>
+                    <li>You're tired of chasing clients on social media</li>
+                    <li>You want a system that brings clients to YOU</li>
+                    <li>You've thought about writing a book but don't know where to start</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="check-list">
+                    <li>You want to charge premium prices and attract premium clients</li>
+                    <li>You're ready to build an asset that works while you sleep</li>
+                    <li>You want a proven framework, not another guru theory</li>
+                    <li>You value speed — the 30-day path, not the 12-month one</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="copy-block">
+        <div class="subhead">THE 3 STEPS</div>
+        <div class="headline">Here's How It Works</div>
+        <p style="margin-top: 10px;"><strong style="color: var(--blue-bright); font-size: 11pt;">Step 1: Get Your Blueprint</strong><br>Download instantly. No fluff. No filler. Just the exact framework working right now for 7-figure coaches.</p>
+        <p style="margin-top: 10px;"><strong style="color: var(--blue-bright); font-size: 11pt;">Step 2: Build Your Book Funnel</strong><br>Follow the plan to write your book, build your funnel, and set up the client acquisition system. Step by step.</p>
+        <p style="margin-top: 10px;"><strong style="color: var(--blue-bright); font-size: 11pt;">Step 3: Turn Readers Into Clients</strong><br>Launch your book funnel, drive traffic, and watch as readers become booked calls and booked calls become $10K–$50K+ clients.</p>
+    </div>
+    <div class="copy-block" style="text-align: center; background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.2);">
+        <div class="headline">Everything You're Getting:</div>
+        <p style="margin-top: 6px;">📘 The Book Funnel Blueprint (Full Digital Guide) — <span class="strikethrough">$197 value</span><br>📋 The 7 Figure Outline Template — <span class="strikethrough">$97 value</span><br>📊 Book Funnel Revenue Calculator — <span class="strikethrough">$47 value</span><br>📚 3 Real Case Study Breakdowns — <span class="strikethrough">$97 value</span><br><br><span style="color: var(--gray-500);">Total Value: <span class="strikethrough">$438</span></span><br><span style="font-size: 18pt; font-weight: 800; color: var(--blue);">Today: Just $37</span></p>
+        <div class="cta-button" style="margin-top: 12px;">GET INSTANT ACCESS — $37</div>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 7</span></div>
+</div>
+
+<!-- PAGE 8: ORDER BUMP -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 05</div>
+        <div class="section-title">Order Bump: <span class="blue">The AI Author Toolkit</span></div>
+        <div class="section-subtitle">Shown on checkout page — adds $47 with one checkbox</div>
+    </div>
+    <div class="card card-gold" style="border: 2px dashed var(--gold); background: rgba(245,158,11,0.06);">
+        <h3 style="color: var(--gold);">⚡ WAIT! One-Time Add-On — Only Available Right Now</h3>
+        <p style="margin-top: 8px; font-size: 10pt; color: var(--white); font-weight: 600;">Add "The AI Author Toolkit" to your order for just $47</p>
+        <p style="margin-top: 8px;">The Blueprint shows you the framework. The AI Author Toolkit gives you the <strong style="color: var(--white);">exact AI prompts and templates</strong> I use with my $25K DFY clients to write entire books in 30 days flat.</p>
+        <p style="margin-top: 6px;">Inside you'll get:</p>
+        <ul class="check-list" style="margin-top: 4px;">
+            <li><strong style="color: var(--white);">The Claude Voice Training System</strong> — 5 prompts that teach Claude to write in YOUR voice (not AI slop)</li>
+            <li><strong style="color: var(--white);">The AI Prompt Vault</strong> — Every prompt for outlining, chapter writing, titles, hooks, and structure</li>
+            <li><strong style="color: var(--white);">The "Book Brain" Setup Guide</strong> — Build a Claude project that becomes the source material for your book</li>
+            <li><strong style="color: var(--white);">The 30-Day Writing Sprint Calendar</strong> — Day-by-day schedule from blank page to finished manuscript</li>
+            <li><strong style="color: var(--white);">The KDP Quick-Publish Checklist</strong> — Format, upload, and go live on Amazon in under 2 hours</li>
+        </ul>
+        <p style="margin-top: 10px; font-size: 9pt; color: var(--gray-400);">This is the same system I've used to help coaches go from "I don't know what to write" to "my book is #1 on Amazon" in a single month. You can struggle through writing on your own... or you can use the same AI toolkit I charge $25K clients to access.</p>
+        <p style="margin-top: 10px; text-align: center;"><span style="font-size: 8pt; color: var(--gray-500);">Regular price: <span class="strikethrough">$197</span></span><br><span style="font-size: 14pt; font-weight: 800; color: var(--gold);">Add to your order: Just $47</span></p>
+        <p style="text-align: center; margin-top: 8px; font-size: 9pt; color: var(--gray-500);">☐ YES! Add The AI Author Toolkit to my order for just $47</p>
+    </div>
+    <div class="card" style="margin-top: 14px;">
+        <h3>Why This Order Bump Works</h3>
+        <div class="two-col" style="margin-top: 8px;">
+            <div>
+                <h4>Strategic Logic</h4>
+                <ul class="check-list">
+                    <li>Directly complements the Blueprint — "now you know WHAT, here's HOW to do it fast"</li>
+                    <li>AI book writing is Brian's core differentiator — this is his unique IP</li>
+                    <li>$47 is low enough for impulse, high enough for meaningful revenue</li>
+                    <li>Creates immediate action — buyer has a 30-day sprint plan</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Conversion Optimization</h4>
+                <ul class="check-list">
+                    <li>Dashed gold border catches the eye on checkout</li>
+                    <li>"One-Time Add-On" — creates urgency, not available later</li>
+                    <li>$197 → $47 anchoring makes it feel like a steal</li>
+                    <li>Simple checkbox — zero extra payment friction</li>
+                    <li>Target: 30-40% take rate</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 8</span></div>
+</div>
+
+<!-- PAGE 9: OTO 1 -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 06</div>
+        <div class="section-title">OTO 1: <span class="blue">The 7 Figure Book Funnel Masterclass</span></div>
+        <div class="section-subtitle">Shown immediately after checkout — one-time offer page</div>
+    </div>
+    <div class="copy-block">
+        <p style="text-align: center; font-size: 9pt; color: var(--green); font-weight: 600; margin-bottom: 10px;">✅ YOUR BOOK FUNNEL BLUEPRINT IS CONFIRMED!</p>
+        <div class="headline" style="text-align: center;">Before You Go... Want Me to Walk You<br>Through the Entire Process?</div>
+        <p style="text-align: center; margin-top: 10px;">You just got the Blueprint. Now let me show you <strong style="color: var(--white);">exactly how to implement it</strong> — step by step, over my shoulder, in under 3 hours.</p>
+    </div>
+    <div class="card card-highlight">
+        <h3>The 7 Figure Book Funnel Masterclass — $197</h3>
+        <table style="margin-top: 8px;">
+            <tr><td style="width: 120px; color: var(--blue-bright); font-weight: 600;">Format</td><td>3-hour recorded video workshop (on-demand)</td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 600;">Promise</td><td>Book outlined, funnel built, first ad campaign ready to launch</td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 600;">Price</td><td><strong style="color: var(--white);">$197</strong> (one-time, this page only)</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h3>What's Inside</h3>
+        <div class="two-col" style="margin-top: 8px;">
+            <div>
+                <h4>Module 1: Write Your Book (60 min)</h4>
+                <ul class="check-list">
+                    <li>Build your Book Brain in Claude — live walkthrough</li>
+                    <li>Voice-train the AI on YOUR content and style</li>
+                    <li>Outline and draft first 3 chapters in real time</li>
+                    <li>The editing workflow that makes AI writing sound human</li>
+                </ul>
+                <h4 style="margin-top: 10px;">Module 2: Build Your Funnel (60 min)</h4>
+                <ul class="check-list">
+                    <li><strong style="color: var(--gold);">GHL funnel template — cloned into your account</strong></li>
+                    <li>Landing page setup walkthrough</li>
+                    <li>Order bump + OTO page configuration</li>
+                    <li>Email sequence installation (5 pre-written emails)</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Module 3: Launch Your Ads (60 min)</h4>
+                <ul class="check-list">
+                    <li>Instagram Book Ads Blueprint — campaign structure</li>
+                    <li>3 ad templates (with copy) ready to launch</li>
+                    <li>Targeting setup for coaches/consultants</li>
+                    <li>Budget allocation and scaling rules</li>
+                    <li>The "Book Funnel Dashboard" — KPIs to track</li>
+                </ul>
+                <h4 style="margin-top: 10px;">Bonus: AI Audiobook System</h4>
+                <ul class="check-list">
+                    <li>Clone your voice with ElevenLabs</li>
+                    <li>Produce your audiobook in under 1 hour</li>
+                    <li>Get it live on Audible for extra credibility + revenue</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="copy-block" style="text-align: center; background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.2);">
+        <p><span style="color: var(--gray-500);">Regular Price: <span class="strikethrough">$997</span></span><br><span style="font-size: 18pt; font-weight: 800; color: var(--blue);">One-Time Offer: $197</span></p>
+        <div class="cta-button" style="margin-top: 8px;">YES — ADD THE MASTERCLASS ($197)</div>
+        <p style="font-size: 8pt; color: var(--gray-500); margin-top: 8px;">No thanks, I'll figure it out on my own → <span style="text-decoration: underline;">skip this offer</span></p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 9</span></div>
+</div>
+
+<!-- PAGE 10: CALL BOOKING -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 07</div>
+        <div class="section-title">Call Booking: <span class="blue">Apply for DFY</span></div>
+        <div class="section-subtitle">Shown after OTO — also emailed to all buyers on Day 3, 7, 14, and 21</div>
+    </div>
+    <div class="copy-block">
+        <p style="text-align: center; font-size: 9pt; color: var(--blue-bright); font-weight: 600; margin-bottom: 6px;">THE 7 FIGURE BOOK METHOD™</p>
+        <div class="headline" style="text-align: center;">Want Me to Do the Whole Thing For You?</div>
+        <p style="text-align: center; margin-top: 10px;">If you're a 7-figure coach and you'd rather have my team write your book, build your funnel, launch your ads, and deliver clients... instead of doing it yourself...<br><br><strong style="color: var(--white);">We should talk.</strong></p>
+    </div>
+    <div class="card card-gold">
+        <h3 style="color: var(--gold);">What The 7 Figure Book Method™ DFY Includes</h3>
+        <div class="two-col" style="margin-top: 8px;">
+            <div>
+                <ul class="check-list">
+                    <li><strong style="color: var(--white);">Done-For-You Book Writing</strong> — We interview you, extract your genius, and write the entire book</li>
+                    <li><strong style="color: var(--white);">Amazon Publishing</strong> — Formatted, uploaded, and ranked</li>
+                    <li><strong style="color: var(--white);">Complete Funnel Build</strong> — Landing pages, emails, automation in GHL</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="check-list">
+                    <li><strong style="color: var(--white);">Ad Campaign Launch</strong> — Creative, copy, targeting, first campaign live</li>
+                    <li><strong style="color: var(--white);">AI Audiobook Production</strong> — Voice cloned and published on Audible</li>
+                    <li><strong style="color: var(--white);">Personal Strategy Session</strong> — 1-on-1 with Brian to map your plan</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="copy-block" style="border: 1px solid rgba(59,130,246,0.2);">
+        <div class="subhead">PAGE STRUCTURE</div>
+        <p><strong style="color: var(--white);">1. Headline + Subhead</strong> — "Want Me to Do the Whole Thing For You?" Clear, direct.</p>
+        <p style="margin-top: 6px;"><strong style="color: var(--white);">2. What's Included</strong> — 6 deliverables. Emphasize "done-FOR-you."</p>
+        <p style="margin-top: 6px;"><strong style="color: var(--white);">3. Case Studies</strong> — Joe McCall + Dr. Livingood cards with real results and Amazon screenshots.</p>
+        <p style="margin-top: 6px;"><strong style="color: var(--white);">4. "Is This Right For You?"</strong> — Must be doing $10K+/mo, proven offer, ready to invest.</p>
+        <p style="margin-top: 6px;"><strong style="color: var(--white);">5. Application Form + Calendar</strong> — Short form (name, business, revenue, challenge) → Calendly embed.</p>
+        <p style="margin-top: 6px;"><strong style="color: var(--white);">6. Brian's Personal Note</strong> — "I only take 20 clients per year. Every project gets my personal attention."</p>
+    </div>
+    <div class="card card-green">
+        <h3>Post-Purchase Email Sequence (21-Day Ascension)</h3>
+        <table style="margin-top: 8px;">
+            <thead><tr><th>Day</th><th>Email</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td>0</td><td>Welcome + Blueprint Access</td><td>Deliver, set expectations</td></tr>
+                <tr><td>1</td><td>"The #1 Mistake Coaches Make With Books"</td><td>Content — build trust</td></tr>
+                <tr><td>3</td><td>"How Joe McCall Makes $100K/Mo From One Book"</td><td>Case study — plant DFY seed</td></tr>
+                <tr><td>5</td><td>"DIY vs DFY — Which Path Is Right For You?"</td><td>Soft CTA to DFY application</td></tr>
+                <tr><td>7</td><td>"Quick Question..." (reply trigger)</td><td>Engagement — qualify interest</td></tr>
+                <tr><td>10</td><td>"Dr. Livingood's Book Launch Story"</td><td>Case study — social proof</td></tr>
+                <tr><td>14</td><td>"I Only Take 20 Clients Per Year"</td><td>Scarcity + DFY application CTA</td></tr>
+                <tr><td>21</td><td>"Last Call — Spots Closing"</td><td>Final push to apply</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 10</span></div>
+</div>
+
+<!-- PAGE 11: AD MOCKUPS -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 08</div>
+        <div class="section-title">Ad <span class="blue">Mockups & Copy</span></div>
+        <div class="section-subtitle">3 Meta ad concepts ready to test — image direction + full copy for each</div>
+    </div>
+    <div class="two-col">
+        <div>
+            <div class="ad-mockup">
+                <div class="ad-mockup-header">
+                    <div class="ad-avatar">BE</div>
+                    <div><div class="ad-name">a coaching client</div><div class="ad-sponsored">Sponsored</div></div>
+                </div>
+                <div class="ad-copy">My client Joe McCall made $100K last month from a single book.<br><br>Not a course. Not a webinar. Not a "challenge."<br><br>A book.<br><br>He's a real estate coaching legend who's generated $20M+. But the book is what fills his calendar with high-ticket clients every month. No cold DMs. No content hamster wheel.<br><br>I put the exact framework into a $37 guide called The Book Funnel Blueprint.<br><br>It shows you how 7-figure coaches are using one simple book to add $50–100K/mo in clients.<br><br>Grab it here 👇</div>
+                <div class="ad-image-placeholder">
+                    <div class="hook-text">$100K/Mo From<br>One Book.</div>
+                    <div class="sub-text">The Book Funnel Blueprint — $37</div>
+                    <p style="font-size: 7.5pt; color: var(--gray-500); margin-top: 6px;">[Image: Brian + Joe McCall photo. Dark bg, blue accents.]</p>
+                </div>
+                <div class="ad-cta-bar">
+                    <div><div class="url">getclientswithabook.com</div><div style="font-size: 8pt; color: var(--gray-400);">The Book Funnel Blueprint</div></div>
+                    <div class="cta">Get Access</div>
+                </div>
+                <p style="text-align: center; margin-top: 6px;"><span class="tag tag-blue">AD #1 — CASE STUDY</span></p>
+            </div>
+        </div>
+        <div>
+            <div class="ad-mockup">
+                <div class="ad-mockup-header">
+                    <div class="ad-avatar">BE</div>
+                    <div><div class="ad-name">a coaching client</div><div class="ad-sponsored">Sponsored</div></div>
+                </div>
+                <div class="ad-copy">Coaches spend months creating content that gets 47 views.<br><br>Then they wonder why they don't have clients.<br><br>Here's what I've learned helping 7-figure coaches build their businesses:<br><br>A book does in one read what 6 months of posting can't do... it makes a stranger trust you enough to pay you $10,000+.<br><br>I wrote a $37 guide that breaks down exactly how to build a "book funnel" that turns cold traffic into high-ticket clients.<br><br>No podcast. No viral content. Just one good book and a simple funnel.<br><br>Link below 👇</div>
+                <div class="ad-image-placeholder">
+                    <div class="hook-text">One Book.<br>One Funnel.<br>$50–100K/Mo.</div>
+                    <div class="sub-text">For Coaches & Consultants Only</div>
+                    <p style="font-size: 7.5pt; color: var(--gray-500); margin-top: 6px;">[Image: Book mockup. Dark bg. "The Book Funnel Blueprint" cover.]</p>
+                </div>
+                <div class="ad-cta-bar">
+                    <div><div class="url">getclientswithabook.com</div><div style="font-size: 8pt; color: var(--gray-400);">Stop chasing. Start attracting.</div></div>
+                    <div class="cta">Get Access</div>
+                </div>
+                <p style="text-align: center; margin-top: 6px;"><span class="tag tag-gold">AD #2 — PAIN POINT</span></p>
+            </div>
+        </div>
+    </div>
+    <div class="ad-mockup" style="max-width: 49%;">
+        <div class="ad-mockup-header">
+            <div class="ad-avatar">BE</div>
+            <div><div class="ad-name">a coaching client</div><div class="ad-sponsored">Sponsored</div></div>
+        </div>
+        <div class="ad-copy">Unpopular opinion: Courses are dead for high-ticket coaches.<br><br>Nobody wants to sit through 47 modules to learn how to grow their business. They want to trust you, see proof, and say "just help me."<br><br>A book does all three in one shot.<br><br>I've helped coaches publish books that bring in $50K–$100K/mo in new clients. Not because the book makes money. Because the book builds trust faster than anything else.<br><br>I put the entire framework in The Book Funnel Blueprint. It's $37.<br><br>Link in comments 👇</div>
+        <div class="ad-image-placeholder">
+            <div class="hook-text">Courses Are Dead.<br>Books Are the New Client Machine.</div>
+            <div class="sub-text">$37 — The Book Funnel Blueprint</div>
+            <p style="font-size: 7.5pt; color: var(--gray-500); margin-top: 6px;">[Image: Brian speaking to camera. Bold text overlay.]</p>
+        </div>
+        <div class="ad-cta-bar">
+            <div><div class="url">getclientswithabook.com</div><div style="font-size: 8pt; color: var(--gray-400);">The Book Funnel Blueprint</div></div>
+            <div class="cta">Get Access</div>
+        </div>
+        <p style="text-align: center; margin-top: 6px;"><span class="tag tag-green">AD #3 — CONTRARIAN</span></p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 11</span></div>
+</div>
+
+<!-- PAGE 12: AD STRATEGY + TARGETING -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 09</div>
+        <div class="section-title">Ad Strategy & <span class="blue">Targeting</span></div>
+        <div class="section-subtitle">Creative testing plan and audience setup</div>
+    </div>
+    <div class="two-col">
+        <div>
+            <div class="card card-highlight">
+                <h3>Targeting Recommendations</h3>
+                <h4>Audience 1: Broad Interest Stack</h4>
+                <ul class="check-list">
+                    <li>Business coaching + Consulting + Online business</li>
+                    <li>Age: 30-55, Male & Female</li>
+                    <li>Exclude: existing customers, followers</li>
+                </ul>
+                <h4 style="margin-top: 8px;">Audience 2: Lookalike</h4>
+                <ul class="check-list">
+                    <li>1% LAL of YouTube subscribers</li>
+                    <li>1% LAL of podcast listeners</li>
+                    <li>1% LAL of website visitors (if pixel has data)</li>
+                </ul>
+                <h4 style="margin-top: 8px;">Audience 3: Retargeting</h4>
+                <ul class="check-list">
+                    <li>YT viewers (180 days)</li>
+                    <li>IG/FB engagers (90 days)</li>
+                    <li>Website visitors (30 days)</li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <div class="card card-gold">
+                <h3>Creative Testing Plan</h3>
+                <ul class="check-list">
+                    <li><strong>Week 1:</strong> Launch all 3 ads against Audience 1 + 2. $50/day total. CBO.</li>
+                    <li><strong>Week 2:</strong> Kill losers (CPA > $40). Scale winner. Add retargeting.</li>
+                    <li><strong>Week 3:</strong> 2 new variations of winner. Test video versions.</li>
+                    <li><strong>Week 4:</strong> Review full funnel metrics. Optimize if CVR &lt; 3%.</li>
+                </ul>
+                <h4 style="margin-top: 8px;">Budget Guidance</h4>
+                <p>Start at <strong style="color: var(--gold);">$50/day</strong> ($1,500/mo). Target 2-3 buyers/day. Scale to $100-200/day once CPA is stable under $35.</p>
+            </div>
+            <div class="card">
+                <h3>Image Direction</h3>
+                <p>Match Brian's brand: dark backgrounds, blue accents, clean typography. Use real photos (not stock). Include client proof shots. Book mockup graphics convert well for book-offer ads.</p>
+            </div>
+        </div>
+    </div>
+    <div class="card" style="margin-top: 10px; background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(59,130,246,0.03)); border-color: rgba(59,130,246,0.15);">
+        <h3>⚠️ Meta Account Note</h3>
+        <p style="margin-top: 4px;">Brian's original Meta ads account was permanently restricted. He'll need a new Business Manager + ad account (or get the old one reinstated per the strategies discussed in Boardroom). Make sure the new account has the pixel installed on getclientswithabook.com before launching ads. Start with conservative spend to build account trust.</p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 12</span></div>
+</div>
+
+<!-- PAGE 13: IMPLEMENTATION -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 10</div>
+        <div class="section-title">Implementation <span class="blue">Roadmap</span></div>
+        <div class="section-subtitle">Week-by-week plan to get this funnel live</div>
+    </div>
+    <table>
+        <thead><tr><th style="width: 80px;">Week</th><th>Task</th><th style="width: 80px;">Priority</th></tr></thead>
+        <tbody>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 1</td><td><strong style="color: var(--white);">Create the Book Funnel Blueprint guide</strong><br>Brian already has the content from 436 YouTube videos, podcast, and client work. Use Claude to organize and format. 40-60 focused pages is perfect.</td><td><span class="tag tag-green">Critical</span></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 1</td><td><strong style="color: var(--white);">Compile the AI Author Toolkit</strong><br>Organize existing prompts, templates, and frameworks. Brian already uses these with DFY clients. Package them.</td><td><span class="tag tag-green">Critical</span></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 2</td><td><strong style="color: var(--white);">Build sales page + checkout + order bump + OTO page in GHL</strong><br>Follow the structure in Section 04. Match dark theme. Wire up Stripe. Set up bump checkbox + OTO redirect.</td><td><span class="tag tag-green">Critical</span></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 2</td><td><strong style="color: var(--white);">Build call booking page + application form</strong><br>Simple page with Calendly embed. Short qualifying application.</td><td><span class="tag tag-blue">High</span></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 3</td><td><strong style="color: var(--white);">Record the Masterclass (3 sessions, ~60 min each)</strong><br>Screen share + camera. Walk through everything live. Can record in 1-2 days. Host on Wistia.</td><td><span class="tag tag-blue">High</span></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 3</td><td><strong style="color: var(--white);">Set up 8-email post-purchase sequence in GHL</strong><br>21-day ascension sequence (see Section 07).</td><td><span class="tag tag-blue">High</span></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 4</td><td><strong style="color: var(--white);">Create ad creatives + launch campaigns</strong><br>3 ad concepts (see Section 08). Start $50/day. Monitor 7 days before changes.</td><td><span class="tag tag-green">Critical</span></td></tr>
+            <tr><td style="color: var(--blue-bright); font-weight: 700;">Week 4+</td><td><strong style="color: var(--white);">Optimize and scale</strong><br>Review weekly. Optimize CVR, bump rate, OTO conversion. Scale winning ads.</td><td><span class="tag tag-gold">Ongoing</span></td></tr>
+        </tbody>
+    </table>
+    <div class="card" style="margin-top: 12px; background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(16,185,129,0.03)); border-color: rgba(16,185,129,0.2);">
+        <h3 style="color: var(--green);">💡 Quick Win: YouTube as Free Traffic</h3>
+        <p style="margin-top: 4px;">Brian already has 436 YouTube videos and 5.14K subscribers. Before spending on ads, launch the SLO funnel and promote it to his existing audience. Pin a comment linking to the Blueprint on top-performing videos. Add it to video descriptions. Mention it in new videos. This tests the funnel with warm traffic — cheaper and faster feedback than cold ads.</p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 13</span></div>
+</div>
+
+<!-- PAGE 14: KPIs + CLOSING -->
+<div class="page">
+    <div class="section-header">
+        <div class="section-number">SECTION 11</div>
+        <div class="section-title">KPIs to <span class="blue">Track Weekly</span></div>
+    </div>
+    <table>
+        <thead><tr><th>Metric</th><th>Target</th><th>What It Tells You</th></tr></thead>
+        <tbody>
+            <tr><td><strong style="color: var(--white);">Landing Page CVR</strong></td><td style="color: var(--green); font-weight: 700;">3-5%</td><td>Sales page converts visitors to buyers</td></tr>
+            <tr><td><strong style="color: var(--white);">Order Bump Take Rate</strong></td><td style="color: var(--green); font-weight: 700;">30-40%</td><td>How compelling the AI Toolkit add-on is</td></tr>
+            <tr><td><strong style="color: var(--white);">OTO Conversion Rate</strong></td><td style="color: var(--green); font-weight: 700;">10-15%</td><td>Masterclass upsell conversion</td></tr>
+            <tr><td><strong style="color: var(--white);">Average Cart Value</strong></td><td style="color: var(--green); font-weight: 700;">$70-80+</td><td>Revenue per buyer — compare to CPA</td></tr>
+            <tr><td><strong style="color: var(--white);">Cost Per Acquisition</strong></td><td style="color: var(--green); font-weight: 700;">&lt; $35</td><td>Cost per front-end buyer from ads</td></tr>
+            <tr><td><strong style="color: var(--white);">ROAS (Front-End)</strong></td><td style="color: var(--green); font-weight: 700;">1.5-2.5x</td><td>Front-end profit before backend DFY revenue</td></tr>
+            <tr><td><strong style="color: var(--white);">DFY Applications / Month</strong></td><td style="color: var(--green); font-weight: 700;">3-5+</td><td>Backend lead flow from SLO funnel</td></tr>
+            <tr><td><strong style="color: var(--white);">DFY Close Rate</strong></td><td style="color: var(--green); font-weight: 700;">30-40%</td><td>Warm buyers should close at premium rate</td></tr>
+        </tbody>
+    </table>
+
+    <div class="card card-highlight" style="margin-top: 16px;">
+        <h3>This Is a Starting Point</h3>
+        <p style="margin-top: 6px;">Brian — this blueprint is designed to give you a complete working framework to launch with. Think of it as the first draft of what could become a very profitable front-end for your business.<br><br>The beauty of an SLO funnel is that it compounds. Every buyer you acquire at the front end is a potential $25K DFY client down the road. And unlike cold traffic → sales call, these people have already paid you, consumed your content, and built trust with you.<br><br>Some things you'll want to customize:</p>
+        <ul class="check-list" style="margin-top: 6px;">
+            <li>The Blueprint content — pull from your existing YouTube videos, podcast episodes, and client work. You already have most of this.</li>
+            <li>Sales page copy — test different headlines, hooks, and proof elements. The copy above is a strong starting point.</li>
+            <li>Ad creatives — shoot real video versions of these hooks. Film a short 2-3 min talking head ad for each.</li>
+            <li>Pricing — $37 / $47 / $197 is the recommended start. Test $27 or $47 for the front end once you have data.</li>
+        </ul>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(59,130,246,0.04)); border-color: rgba(59,130,246,0.2); text-align: center; margin-top: 12px;">
+        <h3 style="margin-bottom: 8px;">Built by the Bulletproof Boardroom</h3>
+        <p style="font-size: 10pt;">Questions? Post in the Boardroom or tag @the founder on your next coaching call.<br>Let's make this thing print money. 🚀</p>
+    </div>
+    <div class="page-footer"><span>Bulletproof Boardroom — Confidential</span><span>Page 14</span></div>
+</div>
+
+</body>
+</html>

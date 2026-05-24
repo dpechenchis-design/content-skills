@@ -1,0 +1,313 @@
+{
+  "last_scrape": "2026-04-09T11:03:25.929606+00:00",
+  "pages": {
+    "ad-standards-intro": {
+      "url": "https://transparency.meta.com/policies/ad-standards/",
+      "category": "overview",
+      "hash": "af25acb55105aff13073c83b17feff600492e3c7e0bfcd82801be4bc17529a5c",
+      "content_length": 35208,
+      "last_scraped": "2026-04-09T11:01:02.561151+00:00"
+    },
+    "community-standards": {
+      "url": "https://transparency.meta.com/policies/ad-standards/community-standards/",
+      "category": "community-standards",
+      "hash": "bdeb56949e699fd9c2f2d70549558dee902ba7712baff3588e952040ea3db251",
+      "content_length": 832,
+      "last_scraped": "2026-04-09T11:01:05.814261+00:00"
+    },
+    "fraud-scams-deceptive-practices": {
+      "url": "https://transparency.meta.com/policies/ad-standards/fraud-scams/fraud-scams-deceptive-practices/",
+      "category": "fraud-scams",
+      "hash": "16e784c2adeadf47bc5ec650054e0f67054b6dd7dd9fef1780867f0e647e813b",
+      "content_length": 1979,
+      "last_scraped": "2026-04-09T11:01:08.799896+00:00"
+    },
+    "unacceptable-business-practices": {
+      "url": "https://transparency.meta.com/policies/ad-standards/fraud-scams/unacceptable-business-practices/",
+      "category": "fraud-scams",
+      "hash": "44f7f71d7d8bf0bbf55ae46d1a06a1f3850e15ff0ff8b6170645816332878304",
+      "content_length": 2195,
+      "last_scraped": "2026-04-09T11:01:12.038447+00:00"
+    },
+    "coordinating-harm-promoting-crime": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/coordinating-harm-and-promoting-crime/",
+      "category": "unacceptable-content",
+      "hash": "c2cefcf126f5edf81e7ac9e6e1ba9a11388d8ad25659eda56bb9b1c380160044",
+      "content_length": 953,
+      "last_scraped": "2026-04-09T11:01:14.975891+00:00"
+    },
+    "dangerous-orgs-individuals": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/dangerous-orgs-individuals/",
+      "category": "unacceptable-content",
+      "hash": "510ad41805a491f1d72bdf146ada0b9c50775b80c60dd4ed180a7538d8338ce7",
+      "content_length": 979,
+      "last_scraped": "2026-04-09T11:01:18.650261+00:00"
+    },
+    "discriminatory-practices": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/discriminatory-practices/",
+      "category": "unacceptable-content",
+      "hash": "cd85f435bb5b2d1ee135babd0368ba6b6fd1ec9ac630917b1b3d24b6eb382a94",
+      "content_length": 2141,
+      "last_scraped": "2026-04-09T11:01:21.499147+00:00"
+    },
+    "hateful-conduct": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/hateful-conduct/",
+      "category": "unacceptable-content",
+      "hash": "5b8f4b248d784df7960e5ac424e27c4421c61eebd5be1a1b1e0b2fd1d9565513",
+      "content_length": 1223,
+      "last_scraped": "2026-04-09T11:01:24.746694+00:00"
+    },
+    "human-exploitation": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/human-exploitation/",
+      "category": "unacceptable-content",
+      "hash": "0003f1444a636c7971d25e84c26f34ae8b711a31f0db6ef63f1d6da0c72a9eae",
+      "content_length": 1028,
+      "last_scraped": "2026-04-09T11:01:27.999134+00:00"
+    },
+    "locally-illegal-products-services": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/locally-illegal-products-services/",
+      "category": "unacceptable-content",
+      "hash": "4ab72b6e66f197edb6742978b719799d38f898ac6e1acbfa6f7725b1acfefc1b",
+      "content_length": 1003,
+      "last_scraped": "2026-04-09T11:01:31.262228+00:00"
+    },
+    "misinformation": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/misinformation/",
+      "category": "unacceptable-content",
+      "hash": "77a888a9ae68256a3e73671fb60fc9a9ef1e390ee6d5b2d51dfca90e7a61724c",
+      "content_length": 1347,
+      "last_scraped": "2026-04-09T11:01:37.505911+00:00"
+    },
+    "vaccine-discouragement": {
+      "url": "https://transparency.meta.com/policies/ad-standards/unacceptable-content/vaccine-discouragement/",
+      "category": "unacceptable-content",
+      "hash": "e88f0a430fecdff0bb65eaa01998c4526d18c31aa4d9b47bb5e8e273c454eb2f",
+      "content_length": 2095,
+      "last_scraped": "2026-04-09T11:01:41.073798+00:00"
+    },
+    "alcohol": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/alcohol/",
+      "category": "restricted-goods",
+      "hash": "840e904d3318921ddf8994d5ae8fc12810f478bc8bcf8c9fc7618bb3faed59c4",
+      "content_length": 3548,
+      "last_scraped": "2026-04-09T11:01:44.313073+00:00"
+    },
+    "bodily-parts-fluid": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/bodily-parts-and-fluid/",
+      "category": "restricted-goods",
+      "hash": "e32b9446f1d3d545b10ee19e135f2d062636d80421844534c6f2627568122c06",
+      "content_length": 715,
+      "last_scraped": "2026-04-09T11:01:47.569510+00:00"
+    },
+    "commercial-exploitation-crises": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/commercial-exploitation-of-crises-and-controversial-events/",
+      "category": "restricted-goods",
+      "hash": "bab81251aac92cce840edc84845ae7c2624ff04f56157a1797388c8b331f8b4b",
+      "content_length": 1728,
+      "last_scraped": "2026-04-09T11:01:50.829915+00:00"
+    },
+    "cryptocurrency": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/cryptocurrency-products-and-services/",
+      "category": "restricted-goods",
+      "hash": "bb4fd83d9bc3df9b154d286513b3d5e1268f2344820786ed7f45e6bd7afeb5cf",
+      "content_length": 7446,
+      "last_scraped": "2026-04-09T11:01:54.116651+00:00"
+    },
+    "dating-ads": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/dating-ads/",
+      "category": "restricted-goods",
+      "hash": "b25d180e26a5f4d740779cf9ae288191946da7581c3136a1aff7887a0b4c164e",
+      "content_length": 2140,
+      "last_scraped": "2026-04-09T11:01:57.031489+00:00"
+    },
+    "drug-alcohol-treatment": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/drug-alcohol-addiction-treatment/",
+      "category": "restricted-goods",
+      "hash": "83dad533fc0dc059b6ce473c69dddde1341537c2ba45472847958cc27d051f0c",
+      "content_length": 2474,
+      "last_scraped": "2026-04-09T11:02:00.293427+00:00"
+    },
+    "drugs-pharmaceuticals": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/drugs-pharmaceuticals/",
+      "category": "restricted-goods",
+      "hash": "287806153483e88b3ed181292395f20975ef2dae16132a4feba7123ba3f695ff",
+      "content_length": 10095,
+      "last_scraped": "2026-04-09T11:02:03.776223+00:00"
+    },
+    "financial-services": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/financial-services/",
+      "category": "restricted-goods",
+      "hash": "f1e420451e8a2ceedbf1725a244f0606e548ef452bf592c572b09aca354a93f9",
+      "content_length": 5019,
+      "last_scraped": "2026-04-09T11:02:06.969787+00:00"
+    },
+    "gambling-games": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/gambling-games/",
+      "category": "restricted-goods",
+      "hash": "69c8160b87f7af5af5efac53190bedb9c13c1a99cca0a9e3c32e9e32b52ae19b",
+      "content_length": 6090,
+      "last_scraped": "2026-04-09T11:02:10.767450+00:00"
+    },
+    "hazardous-goods": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/hazardous-goods-materials/",
+      "category": "restricted-goods",
+      "hash": "6bae60de3f95937fade825aac5f1d4837868c4461cc26b0801b2c1f414661afe",
+      "content_length": 626,
+      "last_scraped": "2026-04-09T11:02:14.041703+00:00"
+    },
+    "health-wellness": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
+      "category": "restricted-goods",
+      "hash": "af45dbf0965b460ed5243b4d3dfd1f36e3efcf0f072c2f77833f52b5715fd9d4",
+      "content_length": 8062,
+      "last_scraped": "2026-04-09T11:02:17.126642+00:00"
+    },
+    "historical-artifacts": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/historical-artifacts/",
+      "category": "restricted-goods",
+      "hash": "6320c530f1101b5f219384ad0a763c1136a8d6d0c8392b4bbda691c303f460d9",
+      "content_length": 586,
+      "last_scraped": "2026-04-09T11:02:20.909819+00:00"
+    },
+    "live-animals": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/live-endangered-nonendangered-animals/",
+      "category": "restricted-goods",
+      "hash": "23100fad29065b89081972ab5821e6df7e8e5e746f389844d2deee97b4530f5c",
+      "content_length": 1979,
+      "last_scraped": "2026-04-09T11:02:24.080721+00:00"
+    },
+    "tobacco": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/tobacco-related-products/",
+      "category": "restricted-goods",
+      "hash": "7bdcd93d4084fb72f1004cb6a527a0a9dd3099b47aa3a1ae320c47665737bc01",
+      "content_length": 3520,
+      "last_scraped": "2026-04-09T11:02:27.380028+00:00"
+    },
+    "weapons-ammo-explosives": {
+      "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/weapons-ammunitions-explosives/",
+      "category": "restricted-goods",
+      "hash": "88106b798d5e67dec1ebda7af9638c92c48bc9a39861f23fe5d47b390168025c",
+      "content_length": 3324,
+      "last_scraped": "2026-04-09T11:02:30.668579+00:00"
+    },
+    "adult-nudity-sexual-activity": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/adult-nudity-and-sexual-activity/",
+      "category": "objectionable-content",
+      "hash": "70c892a8e003dc3755973adad85af3f9894eb7a00d357438c3f8592137880f06",
+      "content_length": 2183,
+      "last_scraped": "2026-04-09T11:02:34.096016+00:00"
+    },
+    "adult-sexual-exploitation": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/adult-sexual-exploitation/",
+      "category": "objectionable-content",
+      "hash": "1c48ca303fa6702051e6338583ad8c8d020cd5edc880f9bf39be1c84f789097a",
+      "content_length": 1038,
+      "last_scraped": "2026-04-09T11:02:37.257604+00:00"
+    },
+    "adult-sexual-solicitation": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/adult-sexual-solicitation-and-sexually-explicit-language/",
+      "category": "objectionable-content",
+      "hash": "60fdf7d879cc300570cb012cb45c1a6fc3f3088360f8360addd1668733f30fb3",
+      "content_length": 1798,
+      "last_scraped": "2026-04-09T11:02:40.484504+00:00"
+    },
+    "bullying-harassment": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/bullying-harassment/",
+      "category": "objectionable-content",
+      "hash": "623f32b8bc102946faa470a64aed76a3c32a18aa4ba76296597d80b74a0618f6",
+      "content_length": 636,
+      "last_scraped": "2026-04-09T11:02:44.111277+00:00"
+    },
+    "child-exploitation": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/child-sexual-exploitation-abuse-nudity/",
+      "category": "objectionable-content",
+      "hash": "932fb6463d74cc209528376be672a7fbf15e7c6c962d7a2cd83c95b3958954ae",
+      "content_length": 1346,
+      "last_scraped": "2026-04-09T11:02:47.131931+00:00"
+    },
+    "privacy-violations": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/",
+      "category": "objectionable-content",
+      "hash": "2e4c5987ee7ef4f9014ac4c50f3e4609b75c5095b5f144dd8f94202ac81fd82e",
+      "content_length": 4907,
+      "last_scraped": "2026-04-09T11:02:50.102851+00:00"
+    },
+    "profanity": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/profanity/",
+      "category": "objectionable-content",
+      "hash": "36b3db76c1dfbbc076f5ab7485f57c77dd1281e5977d407d437333760e4a3c24",
+      "content_length": 1837,
+      "last_scraped": "2026-04-09T11:02:53.393003+00:00"
+    },
+    "suicide-selfinjury": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/suicide-selfinjury-eating-disorders/",
+      "category": "objectionable-content",
+      "hash": "c99a8c2783d2007bf22d186dbbfa0c74fb0ae5aeb13abd1bcf419443d3e035a0",
+      "content_length": 2485,
+      "last_scraped": "2026-04-09T11:02:56.646610+00:00"
+    },
+    "violent-graphic-content": {
+      "url": "https://transparency.meta.com/policies/ad-standards/objectionable-content/violent-graphic-content/",
+      "category": "objectionable-content",
+      "hash": "9c5d5c9b3d1c0df21be6dbbef2fa1b6f8d2e53c120aa6baad8f25c8d6d1afad0",
+      "content_length": 1711,
+      "last_scraped": "2026-04-09T11:02:59.693471+00:00"
+    },
+    "third-party-ip-infringement": {
+      "url": "https://transparency.meta.com/policies/ad-standards/intellectual-property-infringement/third-party-infringement/",
+      "category": "ip-infringement",
+      "hash": "21ed106291ded8bc11bbb5391cf2d5031cf2d09f66da41a206548934af4e432b",
+      "content_length": 1757,
+      "last_scraped": "2026-04-09T11:03:03.477576+00:00"
+    },
+    "meta-ip-licenses": {
+      "url": "https://transparency.meta.com/policies/ad-standards/intellectual-property-infringement/Using-Meta-Intellectual-Property-Licenses/",
+      "category": "ip-infringement",
+      "hash": "55f44b78796b9a856e472ad4aab06706b1f0cb8c7bbb38f39f13ae2cdf16069d",
+      "content_length": 976,
+      "last_scraped": "2026-04-09T11:03:06.447839+00:00"
+    },
+    "siep-political-ads": {
+      "url": "https://transparency.meta.com/policies/ad-standards/SIEP-advertising/SIEP/",
+      "category": "siep",
+      "hash": "b0dbc9b660c03164546d95c39dc259314d98371df69a950517a2de9664f0bc37",
+      "content_length": 4291,
+      "last_scraped": "2026-04-09T11:03:09.630089+00:00"
+    },
+    "account-integrity": {
+      "url": "https://transparency.meta.com/policies/ad-standards/business-assets/account-integrity/",
+      "category": "business-assets",
+      "hash": "a2eda8dc89834fac17c5316483c18ac89ff4a91ea84bd62602207e488025df81",
+      "content_length": 764,
+      "last_scraped": "2026-04-09T11:03:12.697288+00:00"
+    },
+    "inauthentic-behavior": {
+      "url": "https://transparency.meta.com/policies/ad-standards/business-assets/inauthentic-behavior/",
+      "category": "business-assets",
+      "hash": "505cb730a0b39df660dee751068d1988899186966ee14b212c7765376bfdf08a",
+      "content_length": 816,
+      "last_scraped": "2026-04-09T11:03:15.962936+00:00"
+    },
+    "cybersecurity": {
+      "url": "https://transparency.meta.com/policies/ad-standards/business-assets/Cybersecurity/",
+      "category": "business-assets",
+      "hash": "f241f6585df2239bb6d2072c22f3c6b5799e03f5a833711b1d0f57921c0e60d1",
+      "content_length": 1073,
+      "last_scraped": "2026-04-09T11:03:19.440088+00:00"
+    },
+    "spam": {
+      "url": "https://transparency.meta.com/policies/ad-standards/business-assets/spam/",
+      "category": "business-assets",
+      "hash": "334256987be97ed1e01d852c2caed82c2e76f98668939732b7a95a8ca1c9c7d9",
+      "content_length": 1000,
+      "last_scraped": "2026-04-09T11:03:22.726263+00:00"
+    },
+    "user-requests": {
+      "url": "https://transparency.meta.com/policies/ad-standards/business-assets/user-requests/",
+      "category": "business-assets",
+      "hash": "8e116a8dd1df568f28c93646e9275fff24ec639251a8bd2b56d7cb77ad31566e",
+      "content_length": 693,
+      "last_scraped": "2026-04-09T11:03:25.929589+00:00"
+    }
+  }
+}

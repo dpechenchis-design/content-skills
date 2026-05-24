@@ -1,0 +1,12 @@
+{
+  "name": "content-skills",
+  "description": "Short-form content production toolkit: viral research, 20-hook generation, voice-note questions, Reels/TikTok scripts, captions, and an end-to-end pipeline orchestrator. Calibrates to client DNA or niche profiles when available.",
+  "skills": [
+    "./viral-content-research",
+    "./hook-generator",
+    "./question-generator",
+    "./reels-script-writer",
+    "./caption-writer",
+    "./content-pipeline"
+  ]
+}

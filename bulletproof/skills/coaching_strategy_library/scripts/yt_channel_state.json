@@ -1,0 +1,26 @@
+{
+  "known_video_ids": [
+    "iuN9dRhaku8",
+    "05RxzVhL2Ls",
+    "dM9VRpb2IAs",
+    "1lv11MaHzY0",
+    "-L98xSoXN2k",
+    "v_2jFPGj4ac",
+    "-y4MKkbXc3M",
+    "p0pGO1cRG-Q",
+    "BXvcIQUNHJ4",
+    "AGhYCxK9C0Y",
+    "p80dOaxqCCQ",
+    "MdNIaBz1X6A",
+    "N-iiIq7AFWE",
+    "t8oSqDFNaQI",
+    "6JKJpLziMnY",
+    "j9yT1GKeFSg",
+    "p-xtfOZjA6Y",
+    "76d6RlRj2Yk",
+    "Eq0nlMdmaFc",
+    "NNisnhY_drA"
+  ],
+  "last_check": "2026-04-11T12:30:44.152171",
+  "note": "Pre-populated with all videos from last 3 months during backfill setup"
+}
